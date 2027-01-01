@@ -4,6 +4,7 @@ import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
+import { NewYearWelcomeModal } from '@/components/ui/NewYearWelcomeModal';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -50,6 +51,7 @@ export default function RootLayout({
         <main className="flex-1 pb-16 lg:pb-0">{children}</main>
         <Footer />
         <MobileBottomNav />
+        <NewYearWelcomeModal />
       </body>
     </html>
   );

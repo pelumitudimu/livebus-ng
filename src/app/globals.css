@@ -33,10 +33,19 @@ html {
 }
 
 body {
-  background: var(--surface);
+  background: var(--background, var(--surface));
   color: var(--ink);
   font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
 }
 
 /* Leaflet map container overrides to match LiveBus NG theme */
