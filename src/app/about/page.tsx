@@ -67,12 +67,13 @@ export default function AboutPage() {
       {/* Founder & Developer Section */}
       <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center gap-5">
-          <div
-            className="w-20 h-20 rounded-2xl bg-[#0B1F3A] text-white flex items-center justify-center text-2xl font-extrabold tracking-tight shrink-0 border-2 border-[#EA580C]/30"
-            aria-label="Founder photograph placeholder"
-          >
-            PO
-          </div>
+          <Image
+            src="/images/founder-pelumi.webp"
+            alt="Pelumi Oluwatudimu — Founder & Developer, LiveBus NG"
+            width={80}
+            height={80}
+            className="w-20 h-20 rounded-2xl object-cover shrink-0 border-2 border-[#EA580C]/30"
+          />
           <div className="space-y-1">
             <span className="inline-flex items-center rounded-md bg-orange-50 border border-orange-200 px-2.5 py-0.5 text-[11px] font-semibold text-[#EA580C] uppercase tracking-wider">
               Founder &amp; Developer
