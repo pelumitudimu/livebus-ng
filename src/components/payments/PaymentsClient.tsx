@@ -107,6 +107,48 @@ export function PaymentsClient({
 
   return (
     <div className="space-y-8">
+      {/* Transport Wallet & Physical Cards Overview */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="rounded-2xl bg-[#0B1F3A] text-white p-5 space-y-2">
+          <div className="flex items-center justify-between text-xs text-slate-300">
+            <span className="font-semibold uppercase tracking-wider">LiveBus Transport Wallet</span>
+            <span className="rounded bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-orange-300">
+              RAIL PENDING
+            </span>
+          </div>
+          <p className="text-2xl font-extrabold tracking-tight">₦0.00</p>
+          <p className="text-xs text-slate-300">
+            Wallet-to-wallet transfers &amp; instant top-ups activate once Paystack/Flutterwave settlement keys are configured.
+          </p>
+        </div>
+
+        <div className="rounded-2xl bg-white border border-slate-200 p-5 space-y-2">
+          <div className="flex items-center justify-between text-xs text-slate-500">
+            <span className="font-semibold uppercase tracking-wider">Linked Transport Cards</span>
+            <span className="rounded bg-amber-100 text-amber-900 px-2 py-0.5 text-[10px] font-semibold">
+              COWRY API PENDING
+            </span>
+          </div>
+          <p className="text-2xl font-extrabold text-[#0B1F3A]">0 Verified</p>
+          <p className="text-xs text-slate-600">
+            Link multiple Cowry or agency cards below once Touch and Pay partner API access is approved.
+          </p>
+        </div>
+
+        <div className="rounded-2xl bg-white border border-slate-200 p-5 space-y-2">
+          <div className="flex items-center justify-between text-xs text-slate-500">
+            <span className="font-semibold uppercase tracking-wider">Emergency Transport Assist</span>
+            <span className="rounded bg-slate-100 text-slate-700 px-2 py-0.5 text-[10px] font-semibold">
+              PLANNED
+            </span>
+          </div>
+          <p className="text-sm font-bold text-[#0B1F3A] pt-1">Commuter Micro-Float</p>
+          <p className="text-xs text-slate-600">
+            Future verified-commuter emergency fare cover for stranded riders, repaid automatically on next wallet top-up.
+          </p>
+        </div>
+      </div>
+
       {/* Explicit Approval & Security Banner */}
       <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 flex items-start gap-3">
         <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />

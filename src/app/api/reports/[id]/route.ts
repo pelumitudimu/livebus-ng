@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
+import { getServerAuthContext } from '@/lib/auth';
 import { getStore } from '@/lib/store';
 
 export async function PATCH(
@@ -22,12 +23,17 @@ export async function PATCH(
       if (report.corroborationCount >= 3 && report.verificationStatus === 'community_reported') {
         report.verificationStatus = 'corroborated';
       }
-    } else if (action === 'verify') {
-      report.verificationStatus = 'operator_verified';
-    } else if (action === 'mark_stale') {
-      report.verificationStatus = 'stale';
-    } else if (action === 'remove') {
-      report.verificationStatus = 'removed';
+    } else if (action === 'verify' || action === 'mark_stale' || action === 'remove') {
+      const auth = await getServerAuthContext();
+      if (!auth.isAuthenticated) {
+        return NextResponse.json({ error: 'Authentication required for moderation.' }, { status: 401 });
+      }
+      if (!auth.isAdmin && auth.role !== 'moderator') {
+        return NextResponse.json({ error: 'Moderator or administrator role required.' }, { status: 403 });
+      }
+      if (action === 'verify') report.verificationStatus = 'operator_verified';
+      else if (action === 'mark_stale') report.verificationStatus = 'stale';
+      else report.verificationStatus = 'removed';
     } else {
       return NextResponse.json({ error: 'Invalid moderation action.' }, { status: 400 });
     }

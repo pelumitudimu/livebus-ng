@@ -1,11 +1,20 @@
 import crypto from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
+import { getServerAuthContext } from '@/lib/auth';
 import { getStore } from '@/lib/store';
 
 export async function PATCH(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  const auth = await getServerAuthContext();
+  if (!auth.isAuthenticated) {
+    return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
+  }
+  if (!auth.isAdmin) {
+    return NextResponse.json({ error: 'Administrator role required.' }, { status: 403 });
+  }
+
   const { id } = await context.params;
   const store = getStore();
   const operator = store.operators.find((o) => o.id === id);

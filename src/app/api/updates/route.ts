@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
+import { getServerAuthContext } from '@/lib/auth';
 import { getStore } from '@/lib/store';
 import { serviceUpdateSchema } from '@/lib/validation';
 import type { ServiceUpdate } from '@/lib/types';
@@ -10,6 +11,14 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  const auth = await getServerAuthContext();
+  if (!auth.isAuthenticated) {
+    return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
+  }
+  if (!auth.isOperator) {
+    return NextResponse.json({ error: 'Operator or administrator role required.' }, { status: 403 });
+  }
+
   try {
     const body = await req.json();
     const parsed = serviceUpdateSchema.safeParse(body);

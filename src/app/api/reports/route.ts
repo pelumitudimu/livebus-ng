@@ -49,7 +49,33 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Invalid transport mode selected.' }, { status: 400 });
     }
 
+    const store = getStore();
     const now = Date.now();
+    const fifteenMinAgo = now - 15 * 60 * 1000;
+    const duplicate = store.reports.find(
+      (r) =>
+        r.modeId === mode.id &&
+        r.locationLabel.toLowerCase() === data.locationLabel.trim().toLowerCase() &&
+        r.delayStatus === data.delayStatus &&
+        new Date(r.createdAt).getTime() >= fifteenMinAgo &&
+        r.verificationStatus !== 'removed'
+    );
+
+    if (duplicate) {
+      duplicate.corroborationCount += 1;
+      if (duplicate.corroborationCount >= 3 && duplicate.verificationStatus === 'community_reported') {
+        duplicate.verificationStatus = 'corroborated';
+      }
+      return NextResponse.json(
+        {
+          report: duplicate,
+          deduplicated: true,
+          message: 'A matching report was recently submitted; your confirmation was added to it.',
+        },
+        { status: 200 }
+      );
+    }
+
     const newReport: PassengerReport = {
       id: `rep-${crypto.randomBytes(4).toString('hex')}`,
       cityId: data.cityId,
@@ -71,7 +97,6 @@ export async function POST(req: NextRequest) {
       expiresAt: new Date(now + 4 * 60 * 60 * 1000).toISOString(),
     };
 
-    const store = getStore();
     store.reports.unshift(newReport);
     store.auditLogs.unshift({
       id: `aud-${crypto.randomBytes(4).toString('hex')}`,

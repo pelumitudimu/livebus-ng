@@ -57,9 +57,29 @@ export function RoutePlannerClient({ stops }: { stops: Stop[] }) {
   }
 
   useEffect(() => {
-    if (origin && destination && origin !== destination) {
-      runSearch(origin, destination, mode);
-    }
+    if (!origin || !destination || origin === destination) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch(
+          `/api/planner?origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&mode=${encodeURIComponent(mode)}`
+        );
+        const data = await res.json();
+        if (cancelled) return;
+        if (!res.ok) {
+          setError(data.error || 'Could not compute route options.');
+          setOptions([]);
+        } else {
+          setOptions(data.options ?? []);
+          setDisclaimer(data.disclaimer ?? null);
+        }
+      } catch {
+        if (!cancelled) setError('Network error while checking route connections.');
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
