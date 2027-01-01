@@ -43,16 +43,55 @@ export default function ContactPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         <div className="md:col-span-5 space-y-4">
-          <div className="bg-slate-50 rounded-2xl border border-slate-200 p-5 space-y-4 text-sm text-slate-700">
-            <div className="flex items-start gap-3">
-              <Mail className="w-4 h-4 text-[#EA580C] mt-1 shrink-0" />
-              <div>
-                <p className="font-bold text-[#0B1F3A]">Partnerships &amp; Support</p>
-                <p className="text-slate-600 text-xs mt-0.5">Configure your production support address via environment/CMS before launch.</p>
+          <div className="bg-slate-50 rounded-2xl border border-slate-200 p-5 space-y-5 text-sm text-slate-700">
+            <div className="space-y-2.5">
+              <p className="font-bold text-[#0B1F3A] flex items-center gap-2">
+                <Mail className="w-4 h-4 text-[#EA580C] shrink-0" />
+                Phone &amp; WhatsApp
+              </p>
+              <div className="space-y-2 text-xs">
+                <div className="flex items-center justify-between gap-2 bg-white rounded-lg border border-slate-200 px-3 py-2">
+                  <a href="tel:+2348028353115" className="font-mono font-bold text-[#0B1F3A] hover:text-[#EA580C]">
+                    08028353115
+                  </a>
+                  <a
+                    href="https://wa.me/2348028353115"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 font-semibold hover:bg-emerald-100"
+                  >
+                    WhatsApp
+                  </a>
+                </div>
+                <div className="flex items-center justify-between gap-2 bg-white rounded-lg border border-slate-200 px-3 py-2">
+                  <a href="tel:+2348082009459" className="font-mono font-bold text-[#0B1F3A] hover:text-[#EA580C]">
+                    08082009459
+                  </a>
+                  <a
+                    href="https://wa.me/2348082009459"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 font-semibold hover:bg-emerald-100"
+                  >
+                    WhatsApp
+                  </a>
+                </div>
               </div>
             </div>
-            <div className="flex items-start gap-3">
-              <MapPin className="w-4 h-4 text-[#0B1F3A] mt-1 shrink-0" />
+
+            <div className="space-y-1.5 pt-1 border-t border-slate-200">
+              <p className="font-bold text-[#0B1F3A]">How We Can Help</p>
+              <ul className="text-xs text-slate-600 space-y-1 list-disc pl-4">
+                <li>Contact the LiveBus NG team</li>
+                <li>Partnership enquiries</li>
+                <li>Transport operator registration enquiries</li>
+                <li>Business and collaboration enquiries</li>
+                <li>General support</li>
+              </ul>
+            </div>
+
+            <div className="flex items-start gap-3 pt-1 border-t border-slate-200">
+              <MapPin className="w-4 h-4 text-[#0B1F3A] mt-0.5 shrink-0" />
               <div>
                 <p className="font-bold text-[#0B1F3A]">Launch City</p>
                 <p className="text-slate-600 text-xs mt-0.5">Lagos, Nigeria — expanding to Abuja, Ibadan, and Port Harcourt.</p>

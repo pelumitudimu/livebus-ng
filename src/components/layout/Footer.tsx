@@ -65,6 +65,26 @@ export function Footer() {
                 Port Harcourt (Planned)
               </span>
             </div>
+            <div className="flex flex-wrap items-center gap-2 pt-2">
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center rounded-lg bg-[#EA580C] hover:bg-[#C2410C] px-4 py-2 text-xs font-semibold text-white transition-colors"
+              >
+                Contact Us
+              </Link>
+              <a
+                href="tel:+2348028353115"
+                className="inline-flex items-center rounded-lg border border-white/20 hover:bg-white/10 px-3 py-2 text-xs font-mono text-slate-200 transition-colors"
+              >
+                08028353115
+              </a>
+              <a
+                href="tel:+2348082009459"
+                className="inline-flex items-center rounded-lg border border-white/20 hover:bg-white/10 px-3 py-2 text-xs font-mono text-slate-200 transition-colors"
+              >
+                08082009459
+              </a>
+            </div>
           </div>
 
           {COLUMNS.map((col) => (
@@ -89,7 +109,13 @@ export function Footer() {
         </div>
 
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-400">
-          <p>© {new Date().getFullYear()} LiveBus NG. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} LiveBus NG · Founded &amp; developed by{' '}
+            <Link href="/about" className="text-slate-200 hover:text-[#EA580C] font-medium">
+              Pelumi Oluwatudimu
+            </Link>
+            .
+          </p>
           <p>
             Data transparency notice: Map tiles © OpenStreetMap contributors. Demo/scheduled entries are never represented as live GPS.
           </p>

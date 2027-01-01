@@ -64,6 +64,40 @@ export default function AboutPage() {
         </div>
       </div>
 
+      {/* Founder & Developer Section */}
+      <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+          <div
+            className="w-20 h-20 rounded-2xl bg-[#0B1F3A] text-white flex items-center justify-center text-2xl font-extrabold tracking-tight shrink-0 border-2 border-[#EA580C]/30"
+            aria-label="Founder photograph placeholder"
+          >
+            PO
+          </div>
+          <div className="space-y-1">
+            <span className="inline-flex items-center rounded-md bg-orange-50 border border-orange-200 px-2.5 py-0.5 text-[11px] font-semibold text-[#EA580C] uppercase tracking-wider">
+              Founder &amp; Developer
+            </span>
+            <h2 className="text-2xl font-extrabold text-[#0B1F3A]">Pelumi Oluwatudimu</h2>
+            <p className="text-sm font-medium text-slate-500">Founder &amp; Developer, LiveBus NG</p>
+          </div>
+        </div>
+
+        <div className="space-y-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+          <p>
+            Pelumi Oluwatudimu is the founder and developer of LiveBus NG, a Nigerian mobility technology initiative created to make public transportation information more accessible, connected and convenient.
+          </p>
+          <p>
+            With an interest in technology, innovation and solving everyday Nigerian problems, he is working towards building a platform that brings different public transportation systems together.
+          </p>
+          <p>
+            His vision is to make it easier for commuters to discover routes, understand available transport options, access reliable travel information and navigate their cities with confidence.
+          </p>
+          <p>
+            LiveBus NG is being developed with the ambition of transforming how Nigerians discover and interact with public transportation.
+          </p>
+        </div>
+      </section>
+
       <div className="rounded-2xl bg-[#0B1F3A] text-white p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-xl font-bold">Partner with LiveBus NG</h2>
