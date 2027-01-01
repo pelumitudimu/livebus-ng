@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Logo } from '@/components/ui/Logo';
+import { FounderModalTrigger } from '@/components/ui/FounderModal';
 
 const COLUMNS = [
   {
@@ -111,9 +112,9 @@ export function Footer() {
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-400">
           <p>
             © {new Date().getFullYear()} LiveBus NG · Founded &amp; developed by{' '}
-            <Link href="/about" className="text-slate-200 hover:text-[#EA580C] font-medium">
+            <FounderModalTrigger className="text-slate-200 hover:text-[#EA580C] font-medium underline underline-offset-2 cursor-pointer">
               Pelumi Oluwatudimu
-            </Link>
+            </FounderModalTrigger>
             .
           </p>
           <p>
